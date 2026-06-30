@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type Graphic สำหรับคอมพิวเตอร์กราฟิกและการออกแบบ</title>
+<style>
+:root {
+  --ink:#111821;
+  --muted:#5d6470;
+  --paper:#fffdf8;
+  --soft:#f7efe3;
+  --card:#ffffff;
+  --line:#efd8bc;
+  --orange:#e27c00;
+  --orange-2:#ff6b3d;
+  --navy:#101a2b;
+  --shadow:0 24px 70px rgba(44,28,4,.13);
+  --radius:28px;
+  --max:1280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans Thai","Sarabun","Tahoma",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at top right, rgba(226,124,0,.10), transparent 26rem),
+    linear-gradient(180deg,#fffdf8 0%,#fff8ed 100%);
+  line-height:1.72;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(rgba(226,124,0,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(226,124,0,.08) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom, black, transparent 36%);
+  opacity:.4;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:1000}
+.skip:focus{left:8px}
+.progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--orange),var(--orange-2));width:0;z-index:9999}
+.topbar{
+  position:sticky;top:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px clamp(16px,3vw,40px);
+  background:rgba(255,253,248,.86);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(226,124,0,.16);
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}
+.brand-mark{
+  width:44px;height:44px;border:1.6px solid var(--orange);border-radius:50%;
+  display:grid;place-items:center;color:var(--orange);font-family:Georgia,serif;font-size:26px;background:#fff8ed;
+}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:12px;line-height:1.2}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;color:var(--ink)}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:34px;max-width:calc(var(--max) + 320px);margin:0 auto;padding:24px clamp(16px,2.5vw,36px) 80px}
+.sidebar{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding-right:6px}
+.sidebar-card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 10px 34px rgba(44,28,4,.08)}
+.sidebar h2{font-size:16px;margin:0 0 12px;color:var(--orange)}
+.nav-list{display:grid;gap:6px}
+.nav-list a{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;color:#374151;font-size:13px;line-height:1.35}
+.nav-list a span{font-weight:900;color:var(--orange);font-size:12px}
+.nav-list a:hover,.nav-list a.active{background:#fff4e7;color:var(--ink)}
+.main{min-width:0}
+.hero{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:28px;
+  min-height:520px;
+  border:1px solid var(--line);border-radius:34px;
+  background:linear-gradient(135deg,#fff 0%,#fff9ee 58%,#fff3dd 100%);
+  box-shadow:var(--shadow);
+  padding:clamp(28px,5vw,64px);
+}
+.hero::after{content:"Aa";position:absolute;right:3%;top:5%;font-family:Georgia,serif;font-size:clamp(96px,14vw,230px);line-height:1;color:rgba(226,124,0,.13);pointer-events:none}
+.hero-kicker{color:var(--orange);font-family:Georgia,serif;font-size:clamp(22px,3vw,42px);line-height:1.15;margin:0 0 8px}
+.hero h1{font-size:clamp(34px,5.2vw,72px);line-height:1.12;margin:0 0 18px;letter-spacing:-.045em;text-wrap:balance}
+.hero p{font-size:clamp(16px,1.5vw,21px);color:#2e3440;margin:0 0 18px;max-width:700px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{border:0;border-radius:999px;padding:13px 20px;background:var(--ink);color:#fff;font-weight:800;box-shadow:0 14px 30px rgba(17,24,33,.18);cursor:pointer}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hero-visual{align-self:center;position:relative;z-index:2}
+.hero-visual img{border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(44,28,4,.16)}
+.stage-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.stage-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:800;color:#43362a;cursor:pointer}
+.stage-tabs button.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+.stage-panel{display:none;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.78);padding:20px;margin-bottom:24px}
+.stage-panel.active{display:block}
+.stage-panel h2{margin:0 0 8px;font-size:clamp(20px,2vw,30px)}
+.stage-panel p{margin:0;color:var(--muted)}
+.section-separator{display:flex;align-items:center;gap:16px;margin:36px 0 20px;color:var(--orange);font-weight:900}
+.section-separator::after{content:"";height:1px;background:linear-gradient(90deg,var(--orange),transparent);flex:1}
+.lesson-card{
+  scroll-margin-top:96px;
+  background:rgba(255,255,255,.84);
+  border:1px solid var(--line);
+  border-radius:30px;
+  box-shadow:0 18px 50px rgba(44,28,4,.08);
+  padding:clamp(18px,3vw,34px);
+  margin:22px 0;
+  overflow:hidden;
+}
+.lesson-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:18px}
+.lesson-head small{font-family:Georgia,serif;color:var(--orange);font-size:clamp(18px,2vw,28px);line-height:1.2}
+.lesson-head h2{margin:4px 0 0;font-size:clamp(28px,3vw,46px);line-height:1.17;letter-spacing:-.04em;text-wrap:balance}
+.ghost-btn{border:1px solid var(--line);background:#fff8ed;color:var(--orange);font-weight:800;border-radius:999px;padding:9px 13px;white-space:nowrap;cursor:pointer}
+.lesson-grid{display:grid;grid-template-columns:minmax(280px,.92fr) minmax(0,1fr);gap:26px;align-items:start}
+.graphic-frame{margin:0;border-radius:24px;padding:10px;background:#fff7eb;border:1px solid var(--line);box-shadow:0 16px 36px rgba(44,28,4,.10);cursor:zoom-in}
+.graphic-frame img{border-radius:16px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.graphic-frame figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.lesson-copy p{margin:0 0 12px;font-size:clamp(15px,1.1vw,18px);color:#2c3440}
+.key-box{margin-top:18px;padding:18px;border-radius:22px;background:linear-gradient(135deg,#fff7ec,#fff);border:1px solid var(--line)}
+.key-box h3{margin:0 0 12px;color:var(--orange);font-size:20px}
+.key-box ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.key-box li{position:relative;padding-left:28px;font-weight:700;color:#303845;line-height:1.45}
+.key-box li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:inset 0 0 0 3px #ffe2bd}
+.diagram-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.diagram-card{border:1px solid var(--line);border-radius:22px;background:#fff;padding:20px;min-height:160px}
+.diagram-card h3{margin:0 0 12px;color:var(--orange)}
+.type-sample{font-family:Georgia,serif;font-size:76px;line-height:.9;color:#151b23;letter-spacing:-.05em}
+.mini-lines{display:grid;gap:8px;margin-top:18px}
+.mini-lines span{height:8px;border-radius:20px;background:#c7c0b6;display:block}
+.mini-lines span:nth-child(2){width:80%}
+.mini-lines span:nth-child(3){width:58%}
+.footer-note{margin-top:32px;border-radius:28px;background:var(--navy);color:#fff;padding:34px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;overflow:hidden;position:relative}
+.footer-note::after{content:"GOOD TYPE GOOD DESIGN";position:absolute;right:28px;top:16px;font-family:Georgia,serif;font-size:42px;line-height:1.05;color:rgba(255,255,255,.08);text-align:right}
+.footer-note h2{margin:0;font-size:clamp(24px,3vw,44px);line-height:1.15}
+.footer-note p{margin:8px 0 0;color:#dfe7f2}
+.footer-note strong{color:#ffb442}
+.modal{position:fixed;inset:0;background:rgba(11,18,32,.82);display:none;align-items:center;justify-content:center;padding:24px;z-index:99999}
+.modal.open{display:flex}
+.modal-content{max-width:min(1200px,95vw);width:100%;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#fff8ed;border-bottom:1px solid var(--line);font-weight:800}
+.modal-top button{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:8px 12px;cursor:pointer}
+.modal img{width:100%;height:auto;max-height:80vh;object-fit:contain;background:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.show{opacity:1;transform:none}
+@media (max-width:1100px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:fixed;z-index:950;left:16px;right:16px;top:70px;display:none;max-height:74vh}
+  .sidebar.open{display:block}
+  .menu-btn{display:block}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-visual{order:-1}
+}
+@media (max-width:760px){
+  .topbar{padding:10px 14px}
+  .brand small{display:none}
+  .hero{padding:22px;border-radius:24px}
+  .lesson-card{border-radius:22px;padding:16px}
+  .lesson-head{display:block}
+  .ghost-btn{margin-top:12px}
+  .lesson-grid{grid-template-columns:1fr}
+  .key-box ul{grid-template-columns:1fr}
+  .diagram-row{grid-template-columns:1fr}
+  .footer-note{grid-template-columns:1fr;padding:24px}
+}
+@media print{
+  .topbar,.sidebar,.progress,.ghost-btn,.stage-tabs,.modal{display:none!important}
+  .layout{display:block;padding:0}
+  .lesson-card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">ข้ามไปยังเนื้อหา</a>
+<div class="progress" id="progress"></div>
+<header class="topbar" id="top">
+  <a class="brand" href="#top" aria-label="กลับด้านบน">
+    <span class="brand-mark">T</span>
+    <span>Type Graphic<br><small>Computer Graphics & Design</small></span>
+  </a>
+  <button class="menu-btn" type="button" id="menuBtn">เมนูบทเรียน</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="สารบัญบทเรียน">
+    <div class="sidebar-card">
+      <h2>สารบัญบทเรียน</h2>
+      <nav class="nav-list"><a href="#overview" data-nav="overview"><span>01</span>ภาพรวมบทเรียน</a>
+<a href="#definitions" data-nav="definitions"><span>02</span>Type Graphic และ Typography</a>
+<a href="#role" data-nav="role"><span>03</span>บทบาทของตัวอักษรในงานออกแบบ</a>
+<a href="#importance" data-nav="importance"><span>04</span>ความสำคัญของ Type Graphic</a>
+<a href="#typeface-font" data-nav="typeface-font"><span>05</span>Typeface กับ Font</a>
+<a href="#english-type" data-nav="english-type"><span>06</span>ประเภทของตัวอักษรภาษาอังกฤษ</a>
+<a href="#thai-type" data-nav="thai-type"><span>07</span>ประเภทของตัวอักษรภาษาไทย</a>
+<a href="#font-tasks" data-nav="font-tasks"><span>08</span>การเลือกฟอนต์ตามประเภทงาน</a>
+<a href="#hierarchy" data-nav="hierarchy"><span>09</span>Visual Hierarchy</a>
+<a href="#principles" data-nav="principles"><span>10</span>หลักการจัดองค์ประกอบร่วมกับตัวอักษร</a>
+<a href="#font-style" data-nav="font-style"><span>11</span>รูปแบบตัวอักษร</a>
+<a href="#spacing" data-nav="spacing"><span>12</span>Leading, Tracking และ Kerning</a>
+<a href="#alignment" data-nav="alignment"><span>13</span>การจัดตำแหน่งข้อความ</a>
+<a href="#contrast" data-nav="contrast"><span>14</span>สีและความเปรียบต่างของตัวอักษร</a>
+<a href="#text-image" data-nav="text-image"><span>15</span>ตัวอักษรร่วมกับภาพ สี และพื้นที่ว่าง</a>
+<a href="#software" data-nav="software"><span>16</span>การใช้ Type Graphic ในโปรแกรมกราฟิก</a>
+<a href="#mistakes" data-nav="mistakes"><span>17</span>ข้อผิดพลาดที่พบบ่อย</a></nav>
+    </div>
+  </aside>
+  <main class="main" id="main">
+    <section class="hero reveal">
+      <div>
+        <p class="hero-kicker">Type Graphic</p>
+        <h1>การจัดรูปแบบตัวอักษรสำหรับคอมพิวเตอร์กราฟิกและการออกแบบ</h1>
+        <p>เว็บไซต์บทเรียนแบบ Interactive สำหรับสอนเนื้อหา Type Graphic โดยใช้ภาพกราฟิกประกอบจริง คุมโครงสร้างให้อ่านง่าย และจัดเลย์เอาต์เพื่อป้องกันปัญหาฟอนต์ซ้อนหรือข้อความล้น</p>
+        <div class="hero-actions">
+          <a class="btn" href="#overview">เริ่มเรียน</a>
+          <a class="btn secondary" href="#definitions">ไปที่ความหมายหลัก</a>
+        </div>
+      </div>
+      <figure class="hero-visual graphic-frame" data-image="assets/cover.png" data-title="หน้าปกบทเรียน">
+        <img src="assets/cover.png" alt="ภาพหน้าปกบทเรียน Type Graphic" loading="eager">
+        <figcaption>คลิกเพื่อขยายภาพหน้าปก</figcaption>
+      </figure>
+    </section>
+
+    <div class="stage-tabs" role="tablist" aria-label="กลุ่มเนื้อหา">
+      <button class="active" type="button" data-stage="core">แกนความรู้</button>
+      <button type="button" data-stage="design">การออกแบบ</button>
+      <button type="button" data-stage="apply">การประยุกต์ใช้</button>
+    </div>
+    <div class="stage-panel active" id="stage-core">
+      <h2>แกนความรู้</h2><p>เข้าใจ Type Graphic, Typography, Typeface, Font และประเภทตัวอักษร ก่อนนำไปจัดองค์ประกอบในงานกราฟิก</p>
+    </div>
+    <div class="stage-panel" id="stage-design">
+      <h2>การออกแบบ</h2><p>เน้นลำดับสายตา รูปแบบตัวอักษร ระยะห่าง การจัดตำแหน่ง สี และความสัมพันธ์ระหว่างข้อความกับภาพ</p>
+    </div>
+    <div class="stage-panel" id="stage-apply">
+      <h2>การประยุกต์ใช้</h2><p>นำหลัก Typography ไปใช้ในโปรแกรมกราฟิก วิเคราะห์ข้อผิดพลาด และต่อยอดสู่ชิ้นงานจริง</p>
+    </div>
+
+    <div class="section-separator">เนื้อหาสอน</div>
+    
+    <section class="lesson-card" id="overview">
+      <div class="lesson-head">
+        <div>
+          <small>01 / Learning Goals & Course Overview</small>
+          <h2>ภาพรวมบทเรียน</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/overview.png" data-title="ภาพรวมบทเรียน">
+          <img src="assets/overview.png" alt="ภาพกราฟิกประกอบหัวข้อ ภาพรวมบทเรียน" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>บทเรียนนี้เน้นการใช้ตัวอักษรเป็นองค์ประกอบสำคัญของงานคอมพิวเตอร์กราฟิกและการออกแบบ โดยเชื่อมโยงความรู้ด้าน Type Graphic, Typography, การเลือกฟอนต์ การจัดองค์ประกอบ และการใช้โปรแกรมกราฟิก</p><p>เป้าหมายคือให้ผู้เรียนออกแบบตัวอักษรให้สื่อสารชัดเจน อ่านง่าย มีเอกลักษณ์ และใช้งานได้จริงในชิ้นงานกราฟิก</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>ความหมายของ Type Graphic และ Typography</li><li>บทบาทของตัวอักษรในงานกราฟิก</li><li>Typeface, Font และประเภทตัวอักษร</li><li>การจัดองค์ประกอบร่วมกับภาพ สี และพื้นที่ว่าง</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="definitions">
+      <div class="lesson-head">
+        <div>
+          <small>02 / Core definitions</small>
+          <h2>Type Graphic และ Typography</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/definitions.png" data-title="Type Graphic และ Typography">
+          <img src="assets/definitions.png" alt="ภาพกราฟิกประกอบหัวข้อ Type Graphic และ Typography" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>Type Graphic คือการใช้ตัวอักษรเป็นองค์ประกอบทางภาพ เพื่อสื่อสารข้อมูล สร้างอารมณ์ และสร้างภาพลักษณ์ของงาน</p><p>Typography คือการออกแบบและจัดวางตัวอักษรให้สวยงาม อ่านง่าย มีลำดับชั้น และเหมาะสมกับองค์ประกอบของงาน</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>Type Graphic เน้นตัวอักษรในฐานะภาพ</li><li>Typography เน้นวิธีจัดการตัวอักษร</li><li>ทั้งสองเรื่องต้องทำงานร่วมกันในงานออกแบบ</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="role">
+      <div class="lesson-head">
+        <div>
+          <small>03 / Role of type in graphic design</small>
+          <h2>บทบาทของตัวอักษรในงานออกแบบ</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/role.png" data-title="บทบาทของตัวอักษรในงานออกแบบ">
+          <img src="assets/role.png" alt="ภาพกราฟิกประกอบหัวข้อ บทบาทของตัวอักษรในงานออกแบบ" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>ตัวอักษรในงานกราฟิกทำหน้าที่มากกว่าการอ่านข้อความ เพราะสามารถกำหนดจุดสนใจ สร้างลำดับสายตา และเชื่อมองค์ประกอบของภาพให้เป็นระบบ</p><p>เมื่องานออกแบบใช้ตัวอักษรถูกต้อง ชิ้นงานจะสื่อสารได้ทั้งข้อมูลและความรู้สึกในเวลาเดียวกัน</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>สื่อสารข้อมูล</li><li>สร้างจุดเด่น</li><li>สร้างอารมณ์</li><li>สร้างอัตลักษณ์</li><li>จัดลำดับการมองเห็น</li><li>เชื่อมองค์ประกอบ</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="importance">
+      <div class="lesson-head">
+        <div>
+          <small>04 / Why it matters</small>
+          <h2>ความสำคัญของ Type Graphic</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/importance.png" data-title="ความสำคัญของ Type Graphic">
+          <img src="assets/importance.png" alt="ภาพกราฟิกประกอบหัวข้อ ความสำคัญของ Type Graphic" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>Type Graphic ที่ดีช่วยเพิ่มคุณค่าของงานทั้งด้านการสื่อสารและความสวยงาม ส่วนการใช้ตัวอักษรที่ไม่เหมาะสมทำให้งานอ่านยาก สับสน และไม่น่าจดจำ</p><p>ผู้เรียนจึงต้องฝึกมองตัวอักษรเป็นองค์ประกอบออกแบบ ไม่ใช่เพียงข้อความที่นำไปวางบนภาพ</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>อ่านง่ายและเข้าใจเร็ว</li><li>สร้างความน่าเชื่อถือ</li><li>ช่วยให้จดจำได้</li><li>ลดความสับสนของข้อมูล</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="typeface-font">
+      <div class="lesson-head">
+        <div>
+          <small>05 / Difference between typeface and font</small>
+          <h2>Typeface กับ Font</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/typeface-font.png" data-title="Typeface กับ Font">
+          <img src="assets/typeface-font.png" alt="ภาพกราฟิกประกอบหัวข้อ Typeface กับ Font" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>Typeface คือครอบครัวหรือรูปลักษณ์โดยรวมของตัวอักษร เช่น Prompt, Kanit, Sarabun หรือ Helvetica</p><p>Font คือรูปแบบย่อยในครอบครัวนั้น เช่น Regular, Bold, Italic, Light หรือขนาดที่แตกต่างกัน</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>Typeface = ครอบครัวตัวอักษร</li><li>Font = รูปแบบย่อยในครอบครัว</li><li>ใช้ให้ถูกจะช่วยจัดระบบงานออกแบบ</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="english-type">
+      <div class="lesson-head">
+        <div>
+          <small>06 / Types of English typeface</small>
+          <h2>ประเภทของตัวอักษรภาษาอังกฤษ</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/english-typeface.png" data-title="ประเภทของตัวอักษรภาษาอังกฤษ">
+          <img src="assets/english-typeface.png" alt="ภาพกราฟิกประกอบหัวข้อ ประเภทของตัวอักษรภาษาอังกฤษ" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>ตัวอักษรภาษาอังกฤษมีหลายกลุ่มที่ให้บุคลิกต่างกัน เช่น Serif ให้ความเป็นทางการ Sans Serif ให้ความทันสมัย Antique ให้ความย้อนยุค และ Script ให้ความเป็นลายมือ</p><p>การเลือกใช้ต้องพิจารณาประเภทงาน กลุ่มเป้าหมาย และอารมณ์ที่ต้องการสื่อ</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>Serif</li><li>Sans Serif</li><li>Antique</li><li>Script</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="thai-type">
+      <div class="lesson-head">
+        <div>
+          <small>07 / Types of Thai typeface</small>
+          <h2>ประเภทของตัวอักษรภาษาไทย</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/thai-typeface.png" data-title="ประเภทของตัวอักษรภาษาไทย">
+          <img src="assets/thai-typeface.png" alt="ภาพกราฟิกประกอบหัวข้อ ประเภทของตัวอักษรภาษาไทย" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>ตัวอักษรภาษาไทยต้องระวังเรื่องความอ่านง่ายเป็นพิเศษ โดยเฉพาะเมื่อใช้กับเนื้อหายาว</p><p>แบบมีหัวเหมาะกับเนื้อหายาว แบบไม่มีหัวเหมาะกับหัวข้อและงานสมัยใหม่ ส่วนแบบตัวเขียนและแบบประดิษฐ์ควรใช้เฉพาะข้อความสั้น</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>แบบมีหัว</li><li>แบบไม่มีหัว</li><li>แบบตัวเขียน</li><li>แบบประดิษฐ์</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="font-tasks">
+      <div class="lesson-head">
+        <div>
+          <small>08 / Choosing fonts for design tasks</small>
+          <h2>การเลือกฟอนต์ตามประเภทงาน</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/font-tasks.png" data-title="การเลือกฟอนต์ตามประเภทงาน">
+          <img src="assets/font-tasks.png" alt="ภาพกราฟิกประกอบหัวข้อ การเลือกฟอนต์ตามประเภทงาน" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>งานแต่ละประเภทต้องการบุคลิกตัวอักษรไม่เหมือนกัน เช่น โปสเตอร์ต้องดึงดูด สไลด์ต้องอ่านชัด โลโก้ต้องมีเอกลักษณ์ และงานทางการต้องน่าเชื่อถือ</p><p>หลักสำคัญคือเลือกฟอนต์ให้สอดคล้องกับเนื้อหา กลุ่มเป้าหมาย และอารมณ์ของงาน</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>โปสเตอร์ประชาสัมพันธ์</li><li>โลโก้</li><li>สไลด์นำเสนอ</li><li>อินโฟกราฟิก</li><li>Thumbnail วิดีโอ</li><li>งานทางการ</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="hierarchy">
+      <div class="lesson-head">
+        <div>
+          <small>09 / การจัดลำดับความสำคัญของข้อความ</small>
+          <h2>Visual Hierarchy</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/visual-hierarchy.png" data-title="Visual Hierarchy">
+          <img src="assets/visual-hierarchy.png" alt="ภาพกราฟิกประกอบหัวข้อ Visual Hierarchy" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>Visual Hierarchy ช่วยให้ผู้ชมรู้ว่าอะไรสำคัญที่สุด อะไรเป็นข้อมูลรอง และอะไรเป็นรายละเอียดเสริม</p><p>การใช้ขนาด น้ำหนัก สี และตำแหน่งอย่างมีระบบทำให้ผู้ชมอ่านงานได้ตามลำดับที่นักออกแบบต้องการ</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>หัวข้อหลัก</li><li>หัวข้อรอง</li><li>เนื้อหา</li><li>ข้อความเสริม</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="principles">
+      <div class="lesson-head">
+        <div>
+          <small>10 / Design principles with typography</small>
+          <h2>หลักการจัดองค์ประกอบร่วมกับตัวอักษร</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/design-principles.png" data-title="หลักการจัดองค์ประกอบร่วมกับตัวอักษร">
+          <img src="assets/design-principles.png" alt="ภาพกราฟิกประกอบหัวข้อ หลักการจัดองค์ประกอบร่วมกับตัวอักษร" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>การจัดตัวอักษรต้องสัมพันธ์กับหลักการออกแบบ เช่น Balance, Contrast, Alignment, Proximity, Repetition, White Space และ Grid System</p><p>เมื่อใช้หลักเหล่านี้ร่วมกัน งานจะดูเป็นระบบ อ่านง่าย และไม่อัดแน่นจนเกินไป</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>Balance</li><li>Contrast</li><li>Alignment</li><li>Proximity</li><li>Repetition</li><li>White Space</li><li>Grid System</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="font-style">
+      <div class="lesson-head">
+        <div>
+          <small>11 / Common text styles</small>
+          <h2>รูปแบบตัวอักษร</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/font-style.png" data-title="รูปแบบตัวอักษร">
+          <img src="assets/font-style.png" alt="ภาพกราฟิกประกอบหัวข้อ รูปแบบตัวอักษร" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>Font Style ช่วยสร้างความแตกต่างและลำดับความสำคัญของข้อมูล เช่น Regular สำหรับเนื้อหา Bold สำหรับหัวข้อ และ Light สำหรับข้อความรอง</p><p>ไม่ควรใช้หลายรูปแบบพร้อมกันมากเกินไป เพราะจะทำให้ชิ้นงานขาดเอกภาพ</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>Regular</li><li>Bold</li><li>Italic</li><li>Light</li><li>All Caps</li><li>Outline</li><li>Condensed</li><li>Extended</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="spacing">
+      <div class="lesson-head">
+        <div>
+          <small>12 / Character properties</small>
+          <h2>Leading, Tracking และ Kerning</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/spacing.png" data-title="Leading, Tracking และ Kerning">
+          <img src="assets/spacing.png" alt="ภาพกราฟิกประกอบหัวข้อ Leading, Tracking และ Kerning" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>Leading คือระยะห่างระหว่างบรรทัด Tracking คือระยะห่างโดยรวมของตัวอักษร และ Kerning คือระยะห่างระหว่างตัวอักษรเป็นคู่</p><p>รายละเอียดเล็กเหล่านี้ส่งผลต่อความประณีตของงาน โดยเฉพาะโลโก้ หัวข้อ และงานที่ต้องการความคมชัด</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>Leading = ระยะห่างบรรทัด</li><li>Tracking = ระยะห่างโดยรวม</li><li>Kerning = ระยะห่างรายคู่</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="alignment">
+      <div class="lesson-head">
+        <div>
+          <small>13 / Text alignment</small>
+          <h2>การจัดตำแหน่งข้อความ</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/alignment.png" data-title="การจัดตำแหน่งข้อความ">
+          <img src="assets/alignment.png" alt="ภาพกราฟิกประกอบหัวข้อ การจัดตำแหน่งข้อความ" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>การจัดตำแหน่งข้อความมีผลต่อความเป็นระเบียบและความอ่านง่ายของงาน</p><p>ข้อความยาวเหมาะกับชิดซ้ายหรือชิดขอบ ส่วนข้อความสั้นหรือหัวข้อสามารถใช้กึ่งกลางได้ตามบริบทของงาน</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>ชิดซ้าย</li><li>กึ่งกลาง</li><li>ชิดขวา</li><li>ชิดขอบ</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="contrast">
+      <div class="lesson-head">
+        <div>
+          <small>14 / Color & contrast</small>
+          <h2>สีและความเปรียบต่างของตัวอักษร</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/contrast.png" data-title="สีและความเปรียบต่างของตัวอักษร">
+          <img src="assets/contrast.png" alt="ภาพกราฟิกประกอบหัวข้อ สีและความเปรียบต่างของตัวอักษร" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>สีตัวอักษรต้องตัดกับพื้นหลังอย่างเหมาะสม เพื่อให้ข้อความอ่านได้ชัดเจนทั้งบนจอและเมื่อพิมพ์เป็นชิ้นงาน</p><p>หลักพื้นฐานคือพื้นหลังเข้มใช้ตัวอักษรอ่อน และพื้นหลังอ่อนใช้ตัวอักษรเข้ม พร้อมใช้สีเน้นเฉพาะจุดสำคัญเท่านั้น</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>สีตัดกับพื้นหลัง</li><li>ใช้สีเน้นเท่าที่จำเป็น</li><li>หลีกเลี่ยงพื้นหลังรก</li><li>ตรวจการอ่านบนจอจริง</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="text-image">
+      <div class="lesson-head">
+        <div>
+          <small>15 / Text with image, color & white space</small>
+          <h2>ตัวอักษรร่วมกับภาพ สี และพื้นที่ว่าง</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/text-image-space.png" data-title="ตัวอักษรร่วมกับภาพ สี และพื้นที่ว่าง">
+          <img src="assets/text-image-space.png" alt="ภาพกราฟิกประกอบหัวข้อ ตัวอักษรร่วมกับภาพ สี และพื้นที่ว่าง" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>ตัวอักษรต้องไม่ชนกับจุดสนใจของภาพ และต้องไม่หายไปกับพื้นหลัง</p><p>พื้นที่ว่างช่วยให้งานหายใจ ทำให้หัวข้อเด่นขึ้น และช่วยให้งานดูเป็นมืออาชีพมากกว่าเดิม</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>ภาพรกควรมีพื้นรองข้อความ</li><li>ข้อความต้องไม่กลืนกับพื้นหลัง</li><li>พื้นที่ว่างช่วยลดความอึดอัด</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="software">
+      <div class="lesson-head">
+        <div>
+          <small>16 / Graphic software applications</small>
+          <h2>การใช้ Type Graphic ในโปรแกรมกราฟิก</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/software.png" data-title="การใช้ Type Graphic ในโปรแกรมกราฟิก">
+          <img src="assets/software.png" alt="ภาพกราฟิกประกอบหัวข้อ การใช้ Type Graphic ในโปรแกรมกราฟิก" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>โปรแกรมกราฟิกแต่ละประเภทมีจุดเด่นแตกต่างกัน Photoshop เหมาะกับตัวอักษรบนภาพ Illustrator เหมาะกับโลโก้และเวกเตอร์ Canva เหมาะกับสื่อรวดเร็ว และ Figma เหมาะกับ UI/UX</p><p>ผู้เรียนควรตรวจลิขสิทธิ์ฟอนต์ ระวังฟอนต์เพี้ยน และตรวจไฟล์ก่อนส่งงานทุกครั้ง</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>Photoshop</li><li>Illustrator</li><li>Canva</li><li>Figma</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="lesson-card" id="mistakes">
+      <div class="lesson-head">
+        <div>
+          <small>17 / Common design mistakes</small>
+          <h2>ข้อผิดพลาดที่พบบ่อย</h2>
+        </div>
+        <button class="ghost-btn" type="button" data-jump="top">กลับด้านบน</button>
+      </div>
+      <div class="lesson-grid">
+        <figure class="graphic-frame" data-image="assets/mistakes.png" data-title="ข้อผิดพลาดที่พบบ่อย">
+          <img src="assets/mistakes.png" alt="ภาพกราฟิกประกอบหัวข้อ ข้อผิดพลาดที่พบบ่อย" loading="lazy">
+          <figcaption>คลิกที่ภาพเพื่อขยาย</figcaption>
+        </figure>
+        <div class="lesson-copy">
+          <p>ข้อผิดพลาดพื้นฐาน เช่น ใช้ฟอนต์มากเกินไป ตัวอักษรเล็กเกินไป คอนทราสต์ต่ำ หรือใส่เอฟเฟกต์มากเกินไป จะลดคุณภาพของงานอย่างชัดเจน</p><p>งานที่ดีควรอ่านง่าย มีลำดับชัด และใช้เทคนิคเท่าที่จำเป็น</p>
+          <div class="key-box">
+            <h3>สาระสำคัญ</h3>
+            <ul><li>ใช้ฟอนต์มากเกินไป</li><li>ใช้ฟอนต์ตกแต่งกับเนื้อหายาว</li><li>ตัวอักษรเล็กเกินไป</li><li>คอนทราสต์ต่ำ</li><li>ไม่มีลำดับความสำคัญ</li><li>เอฟเฟกต์มากเกินไป</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="footer-note reveal" aria-label="สรุปท้ายเว็บไซต์">
+      <div>
+        <h2>เป้าหมายของบทเรียนคือ <strong>อ่านง่าย สวยงาม และสื่อสารชัดเจน</strong></h2>
+        <p>ชุดเว็บไซต์นี้ตั้งใจให้ใช้สอนหน้าชั้นเรียนได้ทันที โดยเน้นเนื้อหาและภาพกราฟิกประกอบเป็นหลัก</p>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="ดูภาพขยาย">
+  <div class="modal-content">
+    <div class="modal-top"><span id="modalTitle">ภาพประกอบ</span><button type="button" id="closeModal">ปิด</button></div>
+    <img id="modalImg" src="" alt="ภาพขยาย">
+  </div>
+</div>
+<script>
+const progress = document.getElementById('progress');
+const sidebar = document.getElementById('sidebar');
+const menuBtn = document.getElementById('menuBtn');
+menuBtn?.addEventListener('click',()=>sidebar.classList.toggle('open'));
+window.addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  progress.style.width = Math.max(0, Math.min(100, pct)) + '%';
+});
+const navLinks = [...document.querySelectorAll('[data-nav]')];
+const sectionsEls = navLinks.map(a=>document.getElementById(a.dataset.nav)).filter(Boolean);
+const spy = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navLinks.forEach(a=>a.classList.toggle('active', a.dataset.nav===entry.target.id));
+    }
+  });
+},{rootMargin:'-35% 0px -55% 0px',threshold:0.01});
+sectionsEls.forEach(s=>spy.observe(s));
+const reveal = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('show')});
+},{threshold:0.08});
+document.querySelectorAll('.reveal,.lesson-card').forEach(el=>{el.classList.add('reveal'); reveal.observe(el)});
+document.querySelectorAll('[data-jump="top"]').forEach(btn=>btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'})));
+document.querySelectorAll('[data-stage]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-stage]').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.stage-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('stage-'+btn.dataset.stage).classList.add('active');
+  });
+});
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modalImg');
+const modalTitle = document.getElementById('modalTitle');
+document.querySelectorAll('[data-image]').forEach(fig=>{
+  fig.addEventListener('click',()=>{
+    modalImg.src = fig.dataset.image;
+    modalTitle.textContent = fig.dataset.title || 'ภาพประกอบ';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+  });
+});
+function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');modalImg.src='';}
+document.getElementById('closeModal').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal) closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal();});
+</script>
+</body>
+</html>
